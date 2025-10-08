@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สำรวจทะเลลึก</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: linear-gradient(to bottom, #4fc3f7 0%, #0d47a1 100%);
+  }
+
+  .section {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: all 0.5s ease;
+  }
+
+  h1 {
+    font-size: 3em;
+    text-shadow: 2px 2px 8px #000;
+  }
+
+  .fish {
+    position: absolute;
+    width: 80px;
+    transition: transform 1s ease;
+  }
+
+  .info-box {
+    background: rgba(0,0,0,0.6);
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 250px;
+  }
+</style>
+</head>
+<body>
+
+<div class="section" style="background: linear-gradient(to bottom, #4fc3f7 0%, #0288d1 100%)">
+  <h1>🌊 ยินดีต้อนรับสู่ทะเลลึก!</h1>
+  <div class="info-box">เลื่อนลงเพื่อสำรวจโลกใต้ทะเล</div>
+</div>
+
+<div class="section">
+  <img src="https://cdn.pixabay.com/photo/2013/07/13/13/45/clown-fish-159123_1280.png" class="fish" style="top:40%; left:10%">
+  <img src="https://cdn.pixabay.com/photo/2014/04/03/00/42/fish-309030_1280.png" class="fish" style="top:60%; left:70%">
+  <div class="info-box">
+    🐠 ปลานีโม่<br>
+    เป็นปลาสีสวยที่อาศัยอยู่ในแนวปะการัง
+  </div>
+</div>
+
+<div class="section">
+  <img src="https://cdn.pixabay.com/photo/2013/07/13/12/40/octopus-158887_1280.png" class="fish" style="top:50%; left:50%">
+  <div class="info-box">
+    🐙 ปลาหมึกยักษ์<br>
+    สัตว์ทะเลลึกลึกลับและฉลาด
+  </div>
+</div>
+
+<div class="section">
+  <img src="https://cdn.pixabay.com/photo/2013/07/13/12/40/shark-158890_1280.png" class="fish" style="top:50%; left:50%">
+  <div class="info-box">
+    🦈 ฉลาม<br>
+    ผู้ล่าที่อยู่ในมหาสมุทรลึก
+  </div>
+</div>
+
+<script>
+  // ให้ปลาว่ายเล็กน้อยเมื่อเลื่อน
+  window.addEventListener('scroll', () => {
+    const fishes = document.querySelectorAll('.fish');
+    const scrollY = window.scrollY;
+    fishes.forEach((fish, i) => {
+      fish.style.transform = `translateX(${Math.sin((scrollY + i*100)/200)*100}px)`;
+    });
+  });
+</script>
+
+</body>
+</html>
